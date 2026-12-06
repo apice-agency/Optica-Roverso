@@ -1194,6 +1194,16 @@ footer {
   .logo img { height: 38px; }
   .mobile-toggle { display: block; }
 
+  html.menu-open { overflow: hidden; }
+  .navbar, .logo img, .mobile-toggle { transition-duration: 0.7s; }
+  html.menu-open body .navbar:has(#nav-links) {
+    background: var(--brand-blue);
+    border-bottom-color: transparent;
+    box-shadow: none;
+  }
+  html.menu-open body .navbar:has(#nav-links) .logo img { filter: brightness(0) invert(1); }
+  html.menu-open body .navbar:has(#nav-links) .mobile-toggle { color: #fff; text-shadow: none; }
+
   /* Menú móvil: cortina azul que se despliega hacia abajo */
   .nav-links {
     position: absolute;       /* respecto al navbar (tiene transform/backdrop-filter) */
@@ -1208,9 +1218,8 @@ footer {
     justify-content: flex-start;
     gap: 30px;
     overflow-y: auto;
-    background:
-      radial-gradient(circle at 100% 0%, rgba(140, 155, 255, 0.28), transparent 55%),
-      linear-gradient(170deg, var(--brand-blue), var(--blue-950));
+    overscroll-behavior: contain;
+    background: linear-gradient(var(--brand-blue), var(--blue-950));
     clip-path: inset(0 0 100% 0);
     visibility: hidden;       /* fuera de pantalla no recibe foco con Tab */
     transition: clip-path 0.7s var(--ease-out), visibility 0s 0.7s;

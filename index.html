@@ -44,12 +44,12 @@
   <!-- BARRA DE NAVEGACIÓN -->
   <header class="navbar">
     <!-- Logo Elegante Óptica Roverso -->
-    <div class="logo" onclick="showSection('home')">
+    <div class="logo" onclick="closeMobileMenu(); showSection('home')">
       <img src="img/logo.png" alt="Centro Optica Roverso">
     </div>
 
     <!-- Menú Móvil -->
-    <button class="mobile-toggle" id="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Abrir menú">
+    <button class="mobile-toggle" id="mobile-toggle" aria-controls="nav-links" aria-expanded="false" onclick="toggleMobileMenu()" aria-label="Abrir menú">
       <i class="ri-menu-line" id="toggle-icon"></i>
     </button>
 

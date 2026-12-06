@@ -57,25 +57,25 @@ function showSection(sectionId) {
 }
 
 // MENÚ RESPONSIVE HAMBURGUESA
+const menuButton = document.getElementById('mobile-toggle');
+
+function setMobileMenu(open) {
+  document.getElementById('nav-links').classList.toggle('mobile-active', open);
+  document.documentElement.classList.toggle('menu-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  document.getElementById('toggle-icon').className = open ? 'ri-close-line' : 'ri-menu-line';
+}
+
 function toggleMobileMenu() {
-  const navLinks = document.getElementById('nav-links');
-  const icon = document.getElementById('toggle-icon');
-  
-  navLinks.classList.toggle('mobile-active');
-  
-  if (navLinks.classList.contains('mobile-active')) {
-    icon.className = 'ri-close-line';
-  } else {
-    icon.className = 'ri-menu-line';
-  }
+  setMobileMenu(menuButton.getAttribute('aria-expanded') !== 'true');
 }
 
 function closeMobileMenu() {
-  const navLinks = document.getElementById('nav-links');
-  const icon = document.getElementById('toggle-icon');
-  navLinks.classList.remove('mobile-active');
-  if (icon) icon.className = 'ri-menu-line';
+  setMobileMenu(false);
 }
+
+window.matchMedia('(max-width: 850px)').addEventListener('change', closeMobileMenu);
 
 function toggleMobileDropdown(e) {
   if (window.innerWidth <= 850) {
