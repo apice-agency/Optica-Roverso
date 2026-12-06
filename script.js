@@ -198,11 +198,13 @@ let currentSlide = 0;
 let interval;
 
 function showSlide(index) {
+    const from = index < currentSlide ? '-100%' : '100%';
     slides.forEach(slide => slide.classList.remove('active'));
     dots.forEach(dot => dot.classList.remove('active'));
 
     currentSlide = (index + slides.length) % slides.length;
 
+    slides[currentSlide].style.setProperty('--banner-from', from);
     slides[currentSlide].classList.add('active');
     dots[currentSlide].classList.add('active');
 }
@@ -219,6 +221,40 @@ function startCarousel() {
     clearInterval(interval);
     interval = setInterval(nextSlide, 3000);
 }
+
+const hero = document.querySelector('.hero-banner');
+const mobileHero = window.matchMedia('(max-width: 768px)');
+let swipeStart = null;
+
+hero.addEventListener('touchstart', (event) => {
+    if (!mobileHero.matches) return;
+    if (event.touches.length !== 1) {
+        cancelSwipe();
+        return;
+    }
+    swipeStart = event.touches[0];
+    clearInterval(interval);
+}, { passive: true });
+
+function cancelSwipe() {
+    if (!swipeStart) return;
+    swipeStart = null;
+    startCarousel();
+}
+
+hero.addEventListener('touchcancel', cancelSwipe);
+hero.addEventListener('touchend', (event) => {
+    if (!swipeStart) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - swipeStart.clientX;
+    const dy = end.clientY - swipeStart.clientY;
+
+    if (mobileHero.matches && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+    }
+    cancelSwipe();
+}, { passive: true });
 
 next.addEventListener('click', () => {
     nextSlide();
